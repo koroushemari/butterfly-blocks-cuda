@@ -1,0 +1,64 @@
+Problem
+
+This is Problem 2.
+
+The program is in one file: `fwht.cu`.
+It runs:
+- CPU FWHT
+- basic CUDA FWHT
+- optimized CUDA FWHT
+
+It checks that both GPU outputs match the CPU output.
+It prints PASS or FAIL.
+It prints a timing table for CPU, basic CUDA, and optimized CUDA.
+
+Compile
+
+On gpu1/gpu2, first use:
+
+export CUDA_HOME=/usr/local/cuda/
+export PATH=$CUDA_HOME/bin:$PATH
+export LD_LIBRARY_PATH=$CUDA_HOME/lib64:$LD_LIBRARY_PATH
+export CUDAHOSTCXX=/usr/bin/g++-11
+
+Then compile with:
+
+make
+
+Run
+
+Run the program with:
+
+./fwht
+
+or
+
+make run
+
+This prints the timing table and also shows PASS or FAIL for the basic CUDA version and the optimized CUDA version.
+
+Tests
+
+Run the correctness checks with:
+
+make test
+
+This runs:
+
+./fwht --test
+
+It checks that both GPU outputs match the CPU output and prints PASS or FAIL for each size.
+
+Packaging
+
+Create the submission archive with:
+
+make package
+
+This creates:
+
+submission.tar
+
+References
+
+Problem statement from the assignment handout.
